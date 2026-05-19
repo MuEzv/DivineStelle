@@ -306,10 +306,12 @@ POST   /api/v1/auth/logout            # 登出
 ### 占卜相关
 ```
 GET    /api/v1/divination/daily-status      # 获取今日抽取状态
-POST   /api/v1/divination/draw              # 执行抽取
+POST   /api/v1/divination/draw              # 执行抽取 (返回 AI 解读)
 GET    /api/v1/divination/history           # 获取历史记录
 GET    /api/v1/divination/{id}/hint         # 获取提示
 POST   /api/v1/divination/{id}/unlock-detail # 解锁详细解读
+GET    /api/v1/divination/knowledge/search  # 搜索知识库 (管理端)
+POST   /api/v1/divination/knowledge/embed   # 生成知识条目向量 (管理端)
 ```
 
 ### 支付相关
@@ -488,12 +490,19 @@ track('share_triggered', { platform: 'instagram' })
 ## 🎯 成功要素总结
 
 1. **差异化体验**: 三种占卜方式的独特视觉效果和交互
-2. **内容质量**: 深度、个性化、有共鸣的解读文案
+2. **内容质量**: 深度、个性化、有共鸣的解读文案 (AI 增强 + 传统智慧)
 3. **变现平衡**: 免费用户体验良好，付费价值明显
 4. **用户留存**: 每日打卡机制、连续抽取奖励
 5. **社交传播**: 易于分享的结果卡片、邀请奖励
 6. **技术稳定**: 快速加载、流畅动画、低崩溃率
 7. **合规运营**: 明确的娱乐定位、完善的法律文档
+8. **AI 优势**: 每次解读都是独特的，避免重复感，提升用户惊喜度
+
+### RAG 系统竞争优势
+- **准确性**: 基于传统占卜文献，避免 AI 幻觉
+- **个性化**: 结合用户星座、历史、情境生成专属解读
+- **可扩展**: 知识库可持续扩充，支持多语言
+- **成本可控**: 缓存 + 模型分级策略优化 LLM 调用成本
 
 ---
 
@@ -501,9 +510,16 @@ track('share_triggered', { platform: 'instagram' })
 
 1. **确认技术栈**: 是否有特定偏好需要调整？
 2. **设计原型**: 是否需要先制作 Figma 原型？
-3. **内容筹备**: 开始撰写塔罗/水晶/灵乩解读文案
+3. **内容筹备**: 
+   - 开始撰写塔罗/水晶/灵乩解读文案 (5000+ 条基础模板)
+   - 收集传统占卜文献作为知识库来源
+   - 设计 AI Prompt 模板确保解读风格一致
 4. **启动开发**: 从哪个模块开始编码？
 5. **团队组建**: 是否需要寻找设计师/内容创作者？
+6. **AI 策略确认**: 
+   - 选择 LLM 提供商 (OpenAI vs Claude vs 本地部署)
+   - 确定 Embedding 模型 (OpenAI ada-002 vs 开源方案)
+   - 制定知识库构建计划
 
 ---
 
